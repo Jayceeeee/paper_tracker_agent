@@ -1,0 +1,51 @@
+# 论文追踪 Agent 配置文件
+# 复制为 config.yaml 并填写实际值
+
+# 本地存储路径（绝对路径或相对项目根目录）
+paths:
+  papers_dir: "D:/DailyPaper/papers"           # 论文 PDF 下载目录（可用 / 避免 YAML 转义）
+  summaries_dir: "D:/DailyPaper/summaries"     # 单篇摘要与当日总结输出目录
+
+# 搜索领域与关键词（可扩展）
+search:
+  categories:
+    - "cs.CL"   # 计算与语言 (LLM 相关)
+    - "cs.IR"   # 信息检索 (搜索推荐相关)
+    - "cs.LG"   # 机器学习
+  keywords:
+    - "large language model"
+    - "LLM"
+    - "recommendation"
+    - "search"
+    - "retrieval"
+  max_results_per_category: 20   # 每类最多取多少篇（去重后）
+  days_back: 3                    # 只取最近 N 天提交的论文（1 天可能很少，建议 3～7）
+
+# 摘要生成（OpenAI 兼容 API，也可用 Ollama 等）
+summarizer:
+  provider: "ollama"              # openai | ollama | custom
+  model: "deepseek-r1:7b"            # 或 gpt-4o、ollama/llama3 等
+  base_url: "http://localhost:11434/v1"              # Ollama 必须带 /v1，否则 404
+
+# 定时任务
+schedule:
+  fetch_time: "23:00"             # 每晚 23:00 开始抓取与摘要
+  notify_time: "09:00"            # 次日 09:00 发送通知
+
+# 通知方式（可多选）
+notification:
+  # 桌面通知（无需额外配置）
+  desktop: true
+  # 邮件通知
+  email:
+    enabled: false
+    smtp_host: "smtp.example.com"
+    smtp_port: 587
+    from_addr: "your@email.com"
+    to_addrs: ["you@email.com"]
+    password_env: "EMAIL_PASSWORD"  # 密码从环境变量读取
+  # Webhook（钉钉/飞书/企业微信等）
+  webhook:
+    enabled: false
+    url: ""                       # 填入 webhook URL
+    type: "dingtalk"              # dingtalk | feishu | wecom | generic
